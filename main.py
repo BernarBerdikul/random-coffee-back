@@ -255,7 +255,6 @@ if __name__ == "__main__":
         "main:app",
         address="127.0.0.1",
         port=8000,
-        interface="asgi",
-        reload=True
+        interface="asgi"
     )
     server.serve()

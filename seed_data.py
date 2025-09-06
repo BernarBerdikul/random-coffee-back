@@ -1,30 +1,93 @@
-import asyncio
-from sqlalchemy.ext.asyncio import AsyncSession
-from app.database import async_session_maker, engine, Base
-from app.models import Employee
+from main import engine, Employee, SessionLocal, Base
 
 
-async def create_sample_employees():
+def create_sample_employees():
     """Create sample employees for testing"""
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    Base.metadata.create_all(bind=engine)
     
-    async with async_session_maker() as session:
+    db = SessionLocal()
+    try:
         sample_employees = [
-            Employee(name="Иван Петров", email="ivan.petrov@company.com", department="IT"),
-            Employee(name="Мария Сидорова", email="maria.sidorova@company.com", department="HR"),
-            Employee(name="Алексей Иванов", email="alexey.ivanov@company.com", department="IT"),
-            Employee(name="Елена Козлова", email="elena.kozlova@company.com", department="Marketing"),
-            Employee(name="Дмитрий Смирнов", email="dmitry.smirnov@company.com", department="Sales"),
-            Employee(name="Анна Морозова", email="anna.morozova@company.com", department="IT"),
-            Employee(name="Сергей Васильев", email="sergey.vasiliev@company.com", department="Finance"),
-            Employee(name="Ольга Николаева", email="olga.nikolaeva@company.com", department="HR"),
+            Employee(
+                id="1", 
+                name="Иван Петров", 
+                email="ivan.petrov@company.com", 
+                dept="IT", 
+                position="Developer",
+                phone_masked="+7 *** *** **01",
+                status="active"
+            ),
+            Employee(
+                id="2",
+                name="Мария Сидорова", 
+                email="maria.sidorova@company.com", 
+                dept="HR",
+                position="HR Manager", 
+                phone_masked="+7 *** *** **02",
+                status="active"
+            ),
+            Employee(
+                id="3",
+                name="Алексей Иванов", 
+                email="alexey.ivanov@company.com", 
+                dept="IT",
+                position="Senior Developer",
+                phone_masked="+7 *** *** **03", 
+                status="active"
+            ),
+            Employee(
+                id="4",
+                name="Елена Козлова", 
+                email="elena.kozlova@company.com", 
+                dept="Marketing",
+                position="Marketing Manager",
+                phone_masked="+7 *** *** **04",
+                status="active"
+            ),
+            Employee(
+                id="5",
+                name="Дмитрий Смирнов", 
+                email="dmitry.smirnov@company.com", 
+                dept="Sales",
+                position="Sales Manager",
+                phone_masked="+7 *** *** **05",
+                status="active"
+            ),
+            Employee(
+                id="6",
+                name="Анна Морозова", 
+                email="anna.morozova@company.com", 
+                dept="IT",
+                position="QA Engineer",
+                phone_masked="+7 *** *** **06",
+                status="active"
+            ),
+            Employee(
+                id="7",
+                name="Сергей Васильев", 
+                email="sergey.vasiliev@company.com", 
+                dept="Finance",
+                position="Financial Analyst",
+                phone_masked="+7 *** *** **07",
+                status="active"
+            ),
+            Employee(
+                id="8",
+                name="Ольга Николаева", 
+                email="olga.nikolaeva@company.com", 
+                dept="HR",
+                position="HR Specialist",
+                phone_masked="+7 *** *** **08",
+                status="active"
+            ),
         ]
         
-        session.add_all(sample_employees)
-        await session.commit()
+        db.add_all(sample_employees)
+        db.commit()
         print(f"Created {len(sample_employees)} sample employees")
+    finally:
+        db.close()
 
 
 if __name__ == "__main__":
-    asyncio.run(create_sample_employees())
+    create_sample_employees()
